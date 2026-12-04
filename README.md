@@ -4,7 +4,7 @@ A personal portfolio website built for the **Mata Technologies Inc. Web Developm
 
 ## Live Website
 
-- **Live URL:** `https://<your-live-link-here>` *(replace this with your deployed link from Vercel, Netlify, or GitHub Pages before submitting)*
+- **Live URL:** `https://kenn-portfolio-sooty.vercel.app` *(replace this with your deployed link from Vercel, Netlify, or GitHub Pages before submitting)*
 
 ## What This Site Includes
 
