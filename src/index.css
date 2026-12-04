@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* Font families and motion curves registered for Tailwind v4 */
+@theme {
+  --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Dark theme tokens: jet obsidian surfaces + liquid-chrome accents */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #050506;
+  --bg-subtle: #0b0b0d;
+  --surface: #111114;
+  --surface-raised: #1a1a1f;
+  --nav-bg: rgba(11, 11, 13, 0.86);
+  --modal-backdrop: rgba(2, 2, 3, 0.84);
+
+  --ink: #f5f5f7;
+  --ink-secondary: #d4d4d8;
+  --ink-muted: #a1a1aa;
+
+  --accent: #e4e4e7;
+  --accent-hover: #ffffff;
+  --accent-text: #f4f4f5;
+  --accent-soft: rgba(228, 228, 231, 0.08);
+  --on-accent: #050506;
+
+  --chrome-cta: linear-gradient(135deg, #ffffff 0%, #dcdce2 48%, #b8b8c0 100%);
+  --chrome-cta-hover: linear-gradient(135deg, #ffffff 0%, #f4f4f6 52%, #d4d4dc 100%);
+  --chrome-bar: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+  --halftone-dot: rgba(228, 228, 231, 0.22);
+
+  --border: #26262b;
+  --border-strong: #71717a;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+
+  --shadow-nav: 0 12px 34px rgba(0, 0, 0, 0.65);
+  --shadow-stage: 0 28px 68px rgba(0, 0, 0, 0.78);
+  --shadow-modal: 0 32px 84px rgba(0, 0, 0, 0.85);
+}
+
+/* Light theme tokens: archival zine paper + carbon ink accents */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f2f0;
+  --bg-subtle: #e6e6e3;
+  --surface: #ffffff;
+  --surface-raised: #f7f7f5;
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --modal-backdrop: rgba(9, 9, 11, 0.66);
+
+  --ink: #09090b;
+  --ink-secondary: #27272a;
+  --ink-muted: #52525b;
+
+  --accent: #18181b;
+  --accent-hover: #09090b;
+  --accent-text: #18181b;
+  --accent-soft: rgba(24, 24, 27, 0.07);
+  --on-accent: #ffffff;
+
+  --chrome-cta: linear-gradient(135deg, #27272a 0%, #09090b 52%, #323238 100%);
+  --chrome-cta-hover: linear-gradient(135deg, #18181b 0%, #050506 55%, #27272a 100%);
+  --chrome-bar: linear-gradient(90deg, transparent 0%, rgba(9, 9, 11, 0.4) 50%, transparent 100%);
+  --halftone-dot: rgba(9, 9, 11, 0.18);
+
+  --border: #d4d4d8;
+  --border-strong: #52525b;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+
+  --shadow-nav: 0 10px 28px rgba(9, 9, 11, 0.09);
+  --shadow-stage: 0 22px 54px rgba(9, 9, 11, 0.14);
+  --shadow-modal: 0 28px 72px rgba(9, 9, 11, 0.24);
+}
+
+/* Base document defaults and accessibility affordances */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition: background-color 260ms var(--ease-snap), color 260ms var(--ease-snap);
+  }
+
+  /* Restore pointer cursor over Tailwind Preflight for enabled interactive controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast focus ring for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable Tailwind component patterns to keep JSX concise and consistent */
+@layer components {
+  .section-shell {
+    @apply relative scroll-mt-[88px] py-[clamp(3.25rem,6.5vw,5.75rem)];
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-[1180px] px-[clamp(1rem,3.5vw,2.5rem)];
+  }
+
+  .section-kicker {
+    @apply mb-[clamp(1.75rem,3.5vw,2.75rem)] flex items-center gap-4 after:h-px after:flex-1 after:bg-[var(--border)];
+  }
+
+  .section-title {
+    @apply m-0 text-[clamp(2rem,4.3vw,3.3rem)] leading-[1.02] tracking-[-0.03em] text-[var(--ink)];
+  }
+
+  .section-lead {
+    @apply mt-3.5 max-w-[56ch] text-[clamp(0.95rem,1.3vw,1.04rem)] leading-relaxed text-[var(--ink-muted)];
+  }
+
+  .btn-base {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border px-4 py-2 font-mono text-xs uppercase tracking-wider no-underline transition-all duration-150 active:scale-[0.98];
+  }
+
+  .btn-chrome {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider no-underline transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.98];
+    background-image: var(--chrome-cta);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+
+  .btn-chrome:hover:not(:disabled) {
+    background-image: var(--chrome-cta-hover);
+  }
+
+  .btn-outline {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xs border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 font-mono text-xs font-medium uppercase tracking-wider text-[var(--ink)] no-underline transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ink)] hover:bg-[var(--surface-raised)] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xs border border-[var(--border)] bg-transparent px-4 py-2 font-mono text-xs uppercase tracking-wider text-[var(--ink)] no-underline transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] disabled:opacity-60;
+  }
+
+  .tag-chip {
+    @apply inline-flex items-center rounded-xs border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-xs whitespace-nowrap text-[var(--ink-secondary)];
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-[500] flex items-center justify-center bg-[var(--modal-backdrop)] p-[clamp(0.75rem,2.5vw,2rem)] backdrop-blur-sm;
+  }
+
+  .modal-card {
+    @apply max-h-[90dvh] w-full max-w-[780px] overflow-y-auto rounded-sm border border-[var(--border-strong)] bg-[var(--bg)] p-[clamp(1.25rem,3vw,2rem)] shadow-[var(--shadow-modal)];
+  }
+
+  .modal-close-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xs border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--surface-raised)];
+  }
+}
+
+/* Razor metallic specular highlight along the top edge of featured cards */
+.chrome-edge-top {
+  position: relative;
+}
+
+.chrome-edge-top::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--chrome-bar);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Y2K dotted halftone transition strip */
+.halftone-band {
+  background-image: radial-gradient(var(--halftone-dot) 1.25px, transparent 1.25px);
+  background-size: 8px 8px;
+}
+
+/* Horizontal tech ticker animation */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+/* Respect OS reduced-motion setting across CSS transitions and ticker */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .animate-marquee [data-duplicate='true'] {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
